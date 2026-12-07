@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angebots-Check – Lernspiel Ökonomische Bildung</title>
+<style>
+:root{--ink:#17243a;--muted:#66748a;--paper:#f4f7fb;--card:#fff;--blue:#3267d5;--blue2:#eaf0ff;--green:#16845b;--greenbg:#e6f7ef;--red:#c34242;--redbg:#fff0ef;--gold:#e5a323;--line:#e3e9f2;--shadow:0 12px 32px rgba(29,48,80,.09)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#edf3ff 0%,#f8fafc 48%,#eef8f4 100%);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);min-height:100vh}
+header{padding:20px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:900;letter-spacing:.2px;font-size:1.05rem}.brand span{color:var(--blue)}.score-pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;box-shadow:0 4px 12px #2030500b}
+main{width:min(1050px,92vw);margin:18px auto 60px}.hero{background:linear-gradient(120deg,#1d3971,#3267d5);color:white;border-radius:26px;padding:clamp(25px,5vw,48px);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"€";position:absolute;right:5%;top:-35px;font-size:190px;font-weight:900;color:#ffffff12}.eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:.75rem;font-weight:800;opacity:.8}.hero h1{font-size:clamp(2rem,5vw,3.3rem);margin:12px 0}.hero p{max-width:650px;line-height:1.6;color:#e5edff;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 16px}.section-head h2{margin:0;font-size:1.45rem}.section-head p{margin:4px 0 0;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:230px}.cat-icon{font-size:2rem}.cat h3{margin:13px 0 7px}.cat p{color:var(--muted);line-height:1.5;margin:0 0 18px;flex:1}.cat button,.primary,.secondary{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;font-size:.95rem;transition:.15s}.cat button,.primary{background:var(--blue);color:white}.cat button:hover,.primary:hover{background:#2454bb;transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}.secondary{background:var(--blue2);color:var(--blue)}.cat-status{font-size:.82rem;font-weight:800;color:var(--green);margin-bottom:10px}.cat-status.wait{color:#a46b08}
+.info{margin-top:20px;background:#ffffffb8;border:1px solid var(--line);border-radius:16px;padding:17px 20px;color:var(--muted);line-height:1.55}.screen{background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:var(--shadow)}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:.9rem;font-weight:700}.progress{height:9px;background:#edf1f7;border-radius:99px;margin:16px 0 26px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#3267d5,#60a5fa);width:0;transition:width .25s}.qtype{color:var(--blue);font-size:.78rem;text-transform:uppercase;letter-spacing:1.2px;font-weight:900}.question{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.35;margin:10px 0 20px}.context{background:#f5f8fd;border:1px solid var(--line);border-radius:14px;padding:15px 17px;line-height:1.55;margin-bottom:18px}.answers{display:grid;gap:10px}.answer{border:1.5px solid var(--line);border-radius:13px;padding:14px 16px;background:#fff;text-align:left;font-size:1rem;color:var(--ink);cursor:pointer}.answer:hover:not(:disabled){border-color:var(--blue);background:#f7f9ff}.answer.selected{border-color:var(--blue);background:var(--blue2)}.answer.correct{border-color:var(--green);background:var(--greenbg)}.answer.wrong{border-color:var(--red);background:var(--redbg)}input[type=number],input[type=text]{width:min(100%,320px);padding:14px;border:1.5px solid var(--line);border-radius:12px;font-size:1.05rem}.input-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.feedback{padding:14px 16px;border-radius:13px;margin-top:18px;line-height:1.5;font-weight:650}.feedback.good{background:var(--greenbg);color:#116444}.feedback.bad{background:var(--redbg);color:#9e3030}.actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:22px;flex-wrap:wrap}.tip{margin-top:14px}.tipbox{margin-top:10px;padding:13px 15px;border-radius:12px;background:#fff8e8;color:#805c16;border:1px solid #f5e4bd;line-height:1.5}.hidden{display:none!important}.result{text-align:center;padding:20px 0}.big-score{font-size:3.3rem;font-weight:950;color:var(--blue);margin:8px}.result p{color:var(--muted);line-height:1.6}.result-card{background:#f5f8fd;border-radius:16px;padding:18px;margin:20px auto;max-width:560px;text-align:left}.result-card h3{margin-top:0}.result-card li{margin:8px 0}.footer-note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:25px}
+@media(max-width:760px){.categories{grid-template-columns:1fr}.cat{min-height:0}header{padding:16px 4vw}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand">📘 <span>ANGEBOTS-CHECK</span></div><div class="score-pill">⭐ Punkte: <span id="totalScore">0</span></div></header>
+<main>
+<section id="home">
+ <div class="hero"><div class="eyebrow">Ökonomische Bildung · Klasse 8</div><h1>Welches Angebot<br>macht das Rennen?</h1><p>Vergleiche Angebote wie ein Profi! Prüfe Zahlen, entdecke Qualitätsmerkmale und entscheide, welches Angebot wirklich am besten zu einem Unternehmen passt.</p></div>
+ <div class="section-head"><div><h2>Wähle deine Spielrunde</h2><p>15 Aufgaben · gemischte Schwierigkeitsstufen · sofortiges Feedback</p></div></div>
+ <div class="categories" id="categoryCards"></div>
+ <div class="info"><strong>So funktioniert's:</strong> Jede richtige Antwort bringt 10 Punkte. Nutze bei Bedarf einen Tipp. Nach fünf Aufgaben erhältst du eine kurze Rückmeldung. Eine abgeschlossene Kategorie ist für 1 Minute gesperrt – in dieser Zeit kannst du die anderen Kategorien spielen.</div>
+</section>
+<section id="game" class="screen hidden">
+ <div class="topline"><span id="categoryName"></span><span id="questionCount"></span></div><div class="progress"><div id="progressBar"></div></div>
+ <div class="qtype" id="qType"></div><h2 class="question" id="questionText"></h2><div class="context hidden" id="context"></div>
+ <div id="answerArea" class="answers"></div>
+ <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+ <div class="tip"><button class="secondary" id="tipButton">💡 Tipp anzeigen</button><div class="tipbox hidden" id="tipText"></div></div>
+ <div class="actions"><button class="secondary" id="backButton">← Kategorien</button><button class="primary" id="checkButton">Antwort prüfen</button></div>
+</section>
+<section id="categoryResult" class="screen hidden"><div class="result"><div style="font-size:3rem">🎉</div><div class="eyebrow" style="color:var(--blue)">Kategorie abgeschlossen</div><h2 id="catResultTitle"></h2><div class="big-score" id="catScore"></div><p id="catMessage"></p><div class="result-card" id="catDetails"></div><button class="primary" id="homeFromResult">Zur Kategorienübersicht</button></div></section>
+<section id="finalResult" class="screen hidden"><div class="result"><div style="font-size:3rem">🏆</div><div class="eyebrow" style="color:var(--blue)">Deine Gesamtauswertung</div><h2>Das hast du geschafft!</h2><div class="big-score" id="finalScore"></div><p id="finalMessage"></p><div class="result-card" id="finalDetails"></div><button class="primary" id="restartAll">Zurück zum Start</button></div></section>
+<div class="footer-note">Angebots-Check · Lerne Schritt für Schritt, Angebote zu beurteilen.</div>
+</main>
+<script>
+const categories = [
+ {id:"grundlagen",name:"Angebote verstehen",icon:"🧭",desc:"Grundlagen: Was wird verglichen und worauf kommt es an?",questions:[
+  {type:"Multiple Choice",q:"Was ist das Ziel eines Angebotsvergleichs?",opts:["Immer den billigsten Anbieter finden","Das insgesamt passendste Angebot auswählen","Nur die Lieferzeit vergleichen"],a:1,tip:"Es geht nicht nur um den Preis. Überlege, welche Entscheidung dem Unternehmen insgesamt nützt.",why:"Richtig! Ein Angebotsvergleich hilft, das wirtschaftlich und sachlich passende Angebot auszuwählen."},
+  {type:"Richtig oder falsch",q:"Beim Angebotsvergleich dürfen nur Angebote mit exakt gleicher Farbe berücksichtigt werden.",opts:["Richtig","Falsch"],a:1,tip:"Frage dich, ob die Farbe bei jedem Produkt eine wichtige Kaufentscheidung ist.",why:"Genau: Falsch. Wichtig ist, ob die Angebote hinsichtlich der benötigten Eigenschaften vergleichbar sind."},
+  {type:"Multiple Choice",q:"Was bedeutet „quantitativ“ beim Angebotsvergleich?",opts:["Merkmale in Zahlen vergleichen","Eigenschaften beschreiben und beurteilen","Die Werbung der Anbieter vergleichen"],a:0,tip:"Das Wort hat mit Mengen und messbaren Werten zu tun.",why:"Richtig! Quantitative Kriterien lassen sich mit Zahlen ausdrücken, zum Beispiel Preis oder Lieferzeit."},
+  {type:"Multiple Choice",q:"Was bedeutet „qualitativ“ beim Angebotsvergleich?",opts:["Nur den Endpreis berechnen","Eigenschaften und nicht direkt messbare Merkmale beurteilen","Alle Preise addieren"],a:1,tip:"Denke an Service, Qualität und Nachhaltigkeit.",why:"Genau! Qualitative Kriterien beschreiben Eigenschaften und Wertvorstellungen."},
+  {type:"Zuordnung",q:"Ordne die Aussage dem passenden Vergleich zu: „Welcher Anbieter liefert am schnellsten?“",opts:["Quantitativ","Qualitativ"],a:0,tip:"Die Lieferdauer kann in Tagen angegeben werden.",why:"Richtig! Die Lieferzeit ist messbar und wird meist in Tagen angegeben – also quantitativ."}
+ ]},
+ {id:"quantitativ",name:"Quantitativ vergleichen",icon:"🧮",desc:"Rabatt, Skonto, Bezugskosten und Bezugspreise berechnen.",questions:[
+  {type:"Multiple Choice",q:"Was ist ein Rabatt?",opts:["Ein Preisnachlass, den der Anbieter zum Beispiel wegen einer großen Bestellmenge gewährt","Ein Preisnachlass für besonders schnelle Zahlung","Ein zusätzlicher Betrag für den Transport"],a:0,tip:"Ein Rabatt wird häufig direkt beim Einkauf oder aufgrund besonderer Bedingungen gewährt.",why:"Richtig! Ein Rabatt ist ein Preisnachlass, zum Beispiel Mengen- oder Kundenrabatt. Er wird vom ursprünglichen Preis abgezogen."},
+  {type:"Eingabeaufgabe",q:"Ein Fahrradhelm kostet 800 €. Der Anbieter gewährt 10 % Rabatt. Wie hoch ist der Rabatt in Euro?",context:"Rabatt = Angebotspreis × Rabattsatz ÷ 100",input:true,a:80,unit:"€",tip:"Berechne 10 % von 800 €. Du kannst 800 × 10 ÷ 100 rechnen.",why:"Richtig! 10 % von 800 € sind 80 €. Der Rabatt beträgt also 80 €."},
+  {type:"Multiple Choice",q:"Was versteht man unter Skonto?",opts:["Einen Preisnachlass für schnelle Zahlung innerhalb einer festgelegten Frist","Einen Preisnachlass beim Kauf einer besonders großen Menge","Die Kosten für Verpackung und Transport"],a:0,tip:"Skonto hängt damit zusammen, wann eine Rechnung bezahlt wird.",why:"Genau! Skonto ist ein Preisnachlass, den ein Lieferant gewährt, wenn die Rechnung innerhalb einer bestimmten Frist bezahlt wird."},
+  {type:"Eingabeaufgabe",q:"Eine Rechnung beträgt 750 €. Bei Zahlung innerhalb der Skontofrist gibt es 2 % Skonto. Wie viel Euro Skonto kann abgezogen werden?",context:"Skonto = Rechnungsbetrag × Skontosatz ÷ 100",input:true,a:15,unit:"€",tip:"Berechne 2 % von 750 €.",why:"Richtig! 2 % von 750 € sind 15 €. Diesen Betrag darf das Unternehmen bei fristgerechter Zahlung abziehen."},
+  {type:"Eingabeaufgabe",q:"Berechne den Bezugspreis nach Rabatt und Skonto: Angebotspreis 1.000 €, Rabatt 10 %, Skonto 2 % (auf den Preis nach Rabatt), Bezugskosten 40 €. Wie hoch ist der Bezugspreis?",context:"1. Angebotspreis − Rabatt = Preis nach Rabatt\n2. Preis nach Rabatt − Skonto = Preis nach Skonto\n3. Preis nach Skonto + Bezugskosten = Bezugspreis",input:true,a:922,unit:"€",tip:"10 % Rabatt sind 100 €. Von den verbleibenden 900 € ziehst du 2 % Skonto (18 €) ab. Addiere anschließend 40 € Bezugskosten.",why:"Richtig! 1.000 € − 100 € Rabatt = 900 €. Davon 2 % Skonto = 18 €, also 882 €. Plus 40 € Bezugskosten ergibt einen Bezugspreis von 922 €."}
+ ]},
+ {id:"qualitativ",name:"Qualitativ beurteilen",icon:"🌱",desc:"Qualität, Nachhaltigkeit, Service und soziale Kriterien einschätzen.",questions:[
+  {type:"Multiple Choice",q:"Welches ist ein qualitatives Kriterium?",opts:["Angebotspreis in Euro","Anzahl der bestellten Stück","Haltbarkeit und Verarbeitung des Produkts"],a:2,tip:"Dieses Kriterium beschreibt eine Produkteigenschaft.",why:"Richtig! Haltbarkeit und Verarbeitung beschreiben die Qualität des Produkts."},
+  {type:"Mehrfachauswahl",q:"Welche Kriterien sind qualitativ? Wähle alle passenden Antworten.",opts:["Umweltfreundliche Verpackung","Preis von 8,90 €","Faire Arbeitsbedingungen","Lieferzeit von 3 Tagen"],multi:[0,2],tip:"Suche nach Merkmalen, die nicht einfach nur eine Zahl oder einen Preis darstellen.",why:"Genau! Umweltfreundliche Verpackung und faire Arbeitsbedingungen sind qualitative Kriterien."},
+  {type:"Multiple Choice",q:"Ein Anbieter verwendet recycelte Verpackungen. Welches Kriterium wird damit besonders berücksichtigt?",opts:["Nachhaltigkeit","Liefergeschwindigkeit","Bezugspreis"],a:0,tip:"Es geht darum, Ressourcen und Umwelt zu schonen.",why:"Richtig! Recycelte Verpackungen sind ein Merkmal der Nachhaltigkeit."},
+  {type:"Multiple Choice",q:"Ein Lieferant bietet eine persönliche Beratung und einen zuverlässigen Reparaturservice. Was wird hier beurteilt?",opts:["Der Stückpreis","Servicequalität","Die Bestellmenge"],a:1,tip:"Überlege, wie gut der Anbieter seine Kundinnen und Kunden unterstützt.",why:"Richtig! Beratung und Reparaturservice gehören zur Servicequalität."},
+  {type:"Mehrfachauswahl",q:"Ein Unternehmen möchte bewusst sozial verantwortlich einkaufen. Welche Aspekte passen dazu?",opts:["Faire Bezahlung der Beschäftigten","Möglichst niedriger Preis um jeden Preis","Sichere Arbeitsbedingungen","Verzicht auf Kinderarbeit"],multi:[0,2,3],tip:"Achte auf den Umgang mit Menschen, die an der Herstellung beteiligt sind.",why:"Sehr gut! Faire Bezahlung, sichere Arbeitsbedingungen und der Verzicht auf Kinderarbeit sind soziale Kriterien."}
+ ]}
+];
+let total=0, current=null, qIndex=0, catPoints=0, correctCount=0, selected=null, answered=false, startScore=0;
+const cooldownKey="angebotsCheckCooldowns_v1";
+let cooldowns=JSON.parse(localStorage.getItem(cooldownKey)||"{}");
+const $=id=>document.getElementById(id);
+function saveCooldowns(){localStorage.setItem(cooldownKey,JSON.stringify(cooldowns))}
+function remaining(id){return Math.max(0,(cooldowns[id]||0)-Date.now())}
+function fmt(ms){let s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
+function show(id){["home","game","categoryResult","finalResult"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function updateScore(){$("totalScore").textContent=total}
+function renderCards(){
+ $("categoryCards").innerHTML="";
+ categories.forEach(c=>{
+  const rem=remaining(c.id), card=document.createElement("article");card.className="cat";
+  card.innerHTML=`<div class="cat-icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p><div class="cat-status ${rem>0?"wait":""}" id="status-${c.id}">${rem>0?"Wieder spielbar in "+fmt(rem):"5 Aufgaben · bis zu 50 Punkte"}</div><button id="play-${c.id}" ${rem>0?"disabled":""}>${rem>0?"Noch gesperrt":"Kategorie starten"} →</button>`;
+  $("categoryCards").appendChild(card);
+  $("play-"+c.id).addEventListener("click",()=>startCategory(c.id));
+ });
+}
+function refreshCountdowns(){
+ categories.forEach(c=>{const rem=remaining(c.id),b=$("play-"+c.id),s=$("status-"+c.id);if(b&&s){b.disabled=rem>0;b.textContent=rem>0?"Noch gesperrt":"Kategorie starten →";s.className="cat-status "+(rem>0?"wait":"");s.textContent=rem>0?"Wieder spielbar in "+fmt(rem):"5 Aufgaben · bis zu 50 Punkte";}});
+}
+function startCategory(id){
+ if(remaining(id)>0)return;
+ current=categories.find(c=>c.id===id);qIndex=0;catPoints=0;correctCount=0;startScore=total;show("game");$("categoryName").textContent=current.icon+" "+current.name;renderQuestion();
+}
+function renderQuestion(){
+ const q=current.questions[qIndex];selected=null;answered=false;
+ $("questionCount").textContent=`Aufgabe ${qIndex+1} von 5`;
+ $("progressBar").style.width=(qIndex/5*100)+"%";
+ $("qType").textContent=q.type;$("questionText").textContent=q.q;
+ $("context").textContent=q.context||"";$("context").classList.toggle("hidden",!q.context);
+ $("feedback").classList.add("hidden");$("tipText").classList.add("hidden");$("tipText").textContent=q.tip;$("tipButton").textContent="💡 Tipp anzeigen";
+ $("answerArea").innerHTML="";
+ if(q.input){
+  $("answerArea").innerHTML=`<div class="input-row"><input id="numericAnswer" type="number" step="any" placeholder="Deine Antwort" aria-label="Deine Antwort"><strong>${q.unit}</strong></div>`;
+ }else{
+  q.opts.forEach((opt,i)=>{
+   const b=document.createElement("button");b.className="answer";b.textContent=(q.multi?"☐ ":"")+opt;b.addEventListener("click",()=>choose(i,b,q));$("answerArea").appendChild(b);
+  });
+ }
+ $("checkButton").disabled=false;$("checkButton").textContent="Antwort prüfen";
+}
+function choose(i,btn,q){
+ if(answered)return;
+ if(q.multi){selected=selected||[];selected=selected.includes(i)?selected.filter(x=>x!==i):[...selected,i];btn.classList.toggle("selected");btn.textContent=(selected.includes(i)?"☑ ":"☐ ")+q.opts[i];}
+ else{selected=i;[...$("answerArea").children].forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");}
+}
+function checkAnswer(){
+ if(answered)return;
+ const q=current.questions[qIndex];let ok=false;
+ if(q.input){const v=parseFloat($("numericAnswer").value.replace(",","."));if($("numericAnswer").value.trim()===""){showFeedback(false,"Bitte gib zuerst eine Zahl ein.");return;}ok=Math.abs(v-q.a)<0.011;}
+ else if(q.multi){if(!selected||selected.length===0){showFeedback(false,"Wähle mindestens eine Antwort aus.");return;}const a=[...selected].sort(),b=[...q.multi].sort();ok=a.length===b.length&&a.every((v,i)=>v===b[i]);}
+ else{if(selected===null){showFeedback(false,"Wähle zuerst eine Antwort aus.");return;}ok=selected===q.a;}
+ answered=true;
+ if(ok){total+=10;catPoints+=10;correctCount++;updateScore();}
+ [...$("answerArea").children].forEach((el,i)=>{el.disabled=true;if(q.input)return;if(q.multi){if(q.multi.includes(i))el.classList.add("correct");else if(selected.includes(i))el.classList.add("wrong");}else{if(i===(q.a??-1))el.classList.add("correct");else if(i===selected)el.classList.add("wrong");}});
+ if(q.input)$("numericAnswer").disabled=true;
+ showFeedback(ok,(ok?"✓ Richtig! ":"✗ Leider nicht ganz. ")+q.why);
+ $("checkButton").textContent=qIndex===4?"Kategorie auswerten":"Nächste Aufgabe";$("checkButton").disabled=false;
+}
+function showFeedback(ok,msg){$("feedback").className="feedback "+(ok?"good":"bad");$("feedback").textContent=msg;$("feedback").classList.remove("hidden")}
+function nextQuestion(){if(!answered){checkAnswer();return;}if(qIndex<4){qIndex++;renderQuestion();}else{finishCategory();}}
+function finishCategory(){
+ cooldowns[current.id]=Date.now()+60000;saveCooldowns();
+ $("progressBar").style.width="100%";show("categoryResult");
+ $("catResultTitle").textContent=current.name;$("catScore").textContent=`${catPoints} / 50 Punkte`;
+ const messages=correctCount===5?"Fantastisch! Du hast alle Aufgaben richtig gelöst.":"Gut gemacht! Jede Runde bringt dich beim Vergleichen von Angeboten weiter.";
+ $("catMessage").textContent=messages;
+ $("catDetails").innerHTML=`<h3>Dein Ergebnis</h3><p><strong>${correctCount} von 5 Aufgaben</strong> richtig beantwortet.</p><p>${correctCount>=4?"Du bist in diesem Bereich schon richtig sicher.":correctCount>=2?"Schau dir die Rückmeldungen noch einmal an und festige dein Wissen.":"Wiederhole die Grundlagen und probiere es später noch einmal."}</p><p>Diese Kategorie ist jetzt 1 Minute gesperrt. Du kannst in der Zwischenzeit die anderen Kategorien spielen.</p><p><strong>Dein Gesamtpunktestand: ${total} Punkte</strong></p>`;
+ renderCards();
+}
+$("checkButton").addEventListener("click",nextQuestion);
+$("tipButton").addEventListener("click",()=>{$("tipText").classList.toggle("hidden");$("tipButton").textContent=$("tipText").classList.contains("hidden")?"💡 Tipp anzeigen":"Tipp ausblenden"});
+$("backButton").addEventListener("click",()=>{show("home");renderCards()});
+$("homeFromResult").addEventListener("click",()=>{show("home");renderCards()});
+$("restartAll").addEventListener("click",()=>{show("home");renderCards()});
+renderCards();updateScore();setInterval(refreshCountdowns,250);
+</script>
+</body>
+</html>
